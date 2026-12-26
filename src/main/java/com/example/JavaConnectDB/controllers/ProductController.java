@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.JavaConnectDB.dtos.ProductDTO;
+import com.example.JavaConnectDB.dtos.ProductResponseDTO;
 import com.example.JavaConnectDB.schema.Product;
 import com.example.JavaConnectDB.service.ProductService;
 
@@ -27,7 +27,7 @@ public class ProductController {
 
 
     @GetMapping
-    public  List<Product> getAllProducts(){
+    public  List<ProductResponseDTO> getAllProducts(){
         return productservice.getAllProducts();
     }
 

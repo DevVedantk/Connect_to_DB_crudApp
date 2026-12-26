@@ -1,11 +1,14 @@
 package com.example.JavaConnectDB.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
 import com.example.JavaConnectDB.dtos.ProductDTO;
+import com.example.JavaConnectDB.dtos.ProductResponseDTO;
 import com.example.JavaConnectDB.repositories.ProductRepository;
+import com.example.JavaConnectDB.schema.Category;
 import com.example.JavaConnectDB.schema.Product;
 
 import lombok.RequiredArgsConstructor;
@@ -17,9 +20,25 @@ public class ProductService {
          
     
    private final ProductRepository productrepo;
+   private final CategoryService catservice;
 
-    public List<Product> getAllProducts(){
-        return productrepo.findAll();
+    public List<ProductResponseDTO> getAllProducts(){
+       List<Product> list=productrepo.findAll();
+
+       List<ProductResponseDTO>prodresponse=new ArrayList<>();
+
+       for(Product product:list){
+         ProductResponseDTO responseData=ProductResponseDTO.builder().
+         id(product.getId())
+         .title(product.getTitle())
+         .price(product.getPrice())
+         .description(product.getDescription())
+         .image(product.getImage())
+         .build();
+         prodresponse.add(responseData);
+       }
+
+       return prodresponse;
     }
 
     public void deleteProduct(Long id){
@@ -27,9 +46,12 @@ public class ProductService {
     }
 
     public Product createProduct(ProductDTO productdto){
+      Category category=catservice.getCategoryById(productdto.getCategory_id());
+
       Product newproduct=Product.builder()
        .title(productdto.getTitle())
        .description(productdto.getDescription())
+       .category(category)
        .image(productdto.getImage())
        .price(productdto.getPrice())
        .build();

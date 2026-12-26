@@ -1,9 +1,11 @@
 package com.example.JavaConnectDB.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import com.example.JavaConnectDB.schema.Product;
 
+@Repository
 public interface ProductRepository extends JpaRepository<Product,Long>{
 
     // here we can write new function if we want some custome way of fetching data 

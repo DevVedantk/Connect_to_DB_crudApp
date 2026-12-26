@@ -1,0 +1,45 @@
+package com.example.JavaConnectDB.controllers;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.JavaConnectDB.dtos.CategoryDTO;
+import com.example.JavaConnectDB.schema.Category;
+import com.example.JavaConnectDB.service.CategoryService;
+
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+@RestController
+
+@RequestMapping("/api/v1/category")
+public class CategoryController {
+
+   private final CategoryService catservice;
+     
+    @GetMapping
+    public List<Category> getallCategory(){
+        return catservice.getallCategory();
+    }
+
+     @PostMapping("/create")
+    public Category createProduct(@RequestBody CategoryDTO categorydto){
+        return catservice.createCategory(categorydto);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteCategory(@PathVariable Long id){
+       catservice.deleteCategory(id);
+    }
+
+
+
+}
+
