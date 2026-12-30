@@ -1,0 +1,1 @@
+CREATE INDEX idx_price_index ON Product(price);

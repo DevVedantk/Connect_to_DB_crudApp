@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.JavaConnectDB.dtos.ProductDTO;
 import com.example.JavaConnectDB.dtos.ProductResponseDTO;
+import com.example.JavaConnectDB.exceptions.ResourceNotFoundException;
 import com.example.JavaConnectDB.repositories.ProductRepository;
 import com.example.JavaConnectDB.schema.Category;
 import com.example.JavaConnectDB.schema.Product;
@@ -42,7 +43,9 @@ public class ProductService {
     }
 
     public void deleteProduct(Long id){
-         productrepo.deleteById(id);
+      Product product=productrepo.findById(id)
+       .orElseThrow(() -> new ResourceNotFoundException("product not found"));
+         productrepo.delete(product);
     }
 
     public Product createProduct(ProductDTO productdto){

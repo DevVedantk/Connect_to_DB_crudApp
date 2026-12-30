@@ -7,6 +7,7 @@ import com.example.JavaConnectDB.schema.Category;
 import org.springframework.stereotype.Service;
 
 import com.example.JavaConnectDB.dtos.CategoryDTO;
+import com.example.JavaConnectDB.exceptions.ResourceNotFoundException;
 import com.example.JavaConnectDB.repositories.CategoryRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -34,11 +35,13 @@ public class CategoryService {
 
     public Category getCategoryById(Long id){
         return catrepo.findById(id)
-        .orElseThrow(() -> new RuntimeException("Category not found"));
+        .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
     }
 
     public void deleteCategory(Long id){
-      catrepo.deleteById(id);
+      Category category=catrepo.findById(id).orElseThrow(()->
+    new ResourceNotFoundException("Category with " + id +  " not found"));
+    catrepo.delete(category);
     }
 
 

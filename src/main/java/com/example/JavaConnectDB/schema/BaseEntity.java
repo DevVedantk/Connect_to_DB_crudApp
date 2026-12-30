@@ -25,6 +25,7 @@ import lombok.Setter;
 @EntityListeners(AuditingEntityListener.class)
 public class BaseEntity {
      
+    @Column(nullable = false)
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;

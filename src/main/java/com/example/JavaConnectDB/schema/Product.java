@@ -1,8 +1,11 @@
 package com.example.JavaConnectDB.schema;
 
+import java.math.BigDecimal;
+
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -29,8 +32,12 @@ import lombok.Setter;
 @SQLRestriction("deleted_at IS NULL")
 public class Product extends BaseEntity {
 
-    private int price;
+    @Column(nullable = false)
+    private BigDecimal price;
+    
     private String image;
+
+    @Column(nullable = false)
     private String title;
 
     @ManyToOne(fetch = FetchType.LAZY)
