@@ -35,6 +35,14 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.success(products, "products fetched successfully!!"));
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<ProductResponseDTO>> getProductById(@PathVariable Long id){
+    ProductResponseDTO productResponse=productservice.getProductById(id);
+
+    return ResponseEntity.ok(ApiResponse.success(productResponse, "product fetched successfully!!"));
+
+    }
+
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<ApiResponse<Void>> deleteProduct(@PathVariable Long id){
        productservice.deleteProduct(id);
